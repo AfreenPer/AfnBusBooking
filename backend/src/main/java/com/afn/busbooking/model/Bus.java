@@ -1,3 +1,4 @@
+// Bus model for AfnBusBooking application
 package com.afn.busbooking.model;
 
 public class Bus {
