@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AfnBusBooking | Book Bus Tickets</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Afn<span>BusBooking</span></div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#search">Book Tickets</a>
+        <a href="#results">Available Buses</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="tagline">TRAVEL SMART. TRAVEL COMFORTABLY.</p>
+        <h1>Your Journey Begins With Us.</h1>
+        <p>Find your bus, choose your seat and travel with confidence.</p>
+
+        <div class="search-box" id="search">
+            <div class="field">
+                <label for="source">FROM</label>
+                <select id="source">
+                    <option value="Hyderabad">Hyderabad</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="destination">TO</label>
+                <select id="destination">
+                    <option value="">Select destination</option>
+                    <option value="Bangalore">Bangalore</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Vijayawada">Vijayawada</option>
+                    <option value="Visakhapatnam">Visakhapatnam</option>
+                    <option value="Ramachandrapuram">Ramachandrapuram</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="journeyDate">JOURNEY DATE</label>
+                <input type="date" id="journeyDate">
+            </div>
+
+            <button id="searchBtn" onclick="searchBuses()">SEARCH BUSES</button>
+        </div>
+    </div>
+</section>
+
+<section class="results-section" id="results">
+    <div class="section-heading">
+        <div>
+            <p class="tagline">PLAN YOUR TRIP</p>
+            <h2>Available Buses</h2>
+        </div>
+        <span id="resultCount">Search to see buses</span>
+    </div>
+
+    <div id="message" class="message">
+        Select your destination and journey date to find buses.
+    </div>
+
+    <div id="busList" class="bus-list"></div>
+</section>
+
+<section class="features">
+    <div class="feature">
+        <div class="feature-icon">🚌</div>
+        <h3>Easy Booking</h3>
+        <p>Find and book buses with a simple process.</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">💺</div>
+        <h3>Choose Your Seat</h3>
+        <p>Select your preferred seat for your journey.</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">🎫</div>
+        <h3>Booking Details</h3>
+        <p>Get your booking confirmation and details.</p>
+    </div>
+</section>
+
+<footer>
+    <h3>AfnBusBooking</h3>
+    <p>Making every journey comfortable.</p>
+    <p>© 2026 AfnBusBooking. All rights reserved.</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

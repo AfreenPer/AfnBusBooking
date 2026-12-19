@@ -1,0 +1,279 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #202b3c;
+}
+
+.header {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #162b52;
+}
+
+.logo span {
+    color: #ef6c35;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #34415a;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #ef6c35;
+}
+
+.hero {
+    min-height: 430px;
+    background: linear-gradient(120deg, #122c55, #245b91);
+    padding: 65px 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.tagline {
+    color: #ffb17e;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    margin-bottom: 15px;
+}
+
+.hero-content > p:not(.tagline) {
+    color: #dce8f5;
+    margin-bottom: 35px;
+}
+
+.search-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 15px;
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    align-items: end;
+    box-shadow: 0 8px 25px #071d3d55;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.field label {
+    color: #526078;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.field select,
+.field input {
+    width: 100%;
+    height: 45px;
+    border: 1px solid #dce1e9;
+    border-radius: 5px;
+    padding: 0 10px;
+    color: #25334b;
+    background: white;
+}
+
+button {
+    border: none;
+    background: #ef6c35;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #d95320;
+}
+
+.results-section {
+    max-width: 1100px;
+    margin: 55px auto;
+    padding: 0 20px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 29px;
+}
+
+#resultCount {
+    color: #64718a;
+    font-size: 14px;
+}
+
+.message {
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    color: #64718a;
+    margin-bottom: 18px;
+}
+
+.bus-card {
+    background: white;
+    border-radius: 9px;
+    padding: 25px;
+    margin-bottom: 18px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 3px 15px #142b4a0d;
+}
+
+.bus-card h3 {
+    color: #1c3154;
+    margin-bottom: 7px;
+}
+
+.bus-card p {
+    font-size: 13px;
+    color: #78849a;
+    margin-top: 5px;
+}
+
+.bus-card strong {
+    font-size: 18px;
+    color: #263b5d;
+}
+
+.bus-card .fare {
+    color: #ed6834;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.feature {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 9px;
+}
+
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.feature h3 {
+    margin-bottom: 10px;
+}
+
+.feature p {
+    color: #77839a;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+footer {
+    background: #142a4d;
+    color: white;
+    text-align: center;
+    padding: 35px;
+    line-height: 2;
+}
+
+footer p {
+    color: #c2cee0;
+    font-size: 13px;
+}
+
+@media (max-width: 850px) {
+    .search-box {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bus-card {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .header {
+        padding: 15px 5%;
+        height: auto;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 15px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 45px 5%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .search-box {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .bus-card {
+        grid-template-columns: 1fr;
+    }
+}

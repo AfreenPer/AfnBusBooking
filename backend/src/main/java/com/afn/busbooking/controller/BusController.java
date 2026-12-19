@@ -1,5 +1,6 @@
 package com.afn.busbooking.controller;
 
+import com.afn.busbooking.dto.BusSearchResponse;
 import com.afn.busbooking.model.Bus;
 import com.afn.busbooking.model.BookedSeat;
 import com.afn.busbooking.repository.BookedSeatRepository;
@@ -31,9 +32,10 @@ public class BusController {
     }
 
     @GetMapping("/search")
-    public List<Bus> searchBuses(
+    public List<BusSearchResponse> searchBuses(
             @RequestParam String source,
-            @RequestParam String destination) {
+            @RequestParam String destination,
+            @RequestParam LocalDate journeyDate) {
 
         if (source.isBlank() || destination.isBlank()) {
             throw new IllegalArgumentException(
@@ -45,7 +47,32 @@ public class BusController {
                     "Source and destination cannot be the same");
         }
 
-        return busService.searchBuses(source, destination);
+        List<Bus> buses =
+                busService.searchBuses(source, destination);
+
+        return buses.stream().map(bus -> {
+
+            List<BookedSeat> bookedSeats =
+                    bookedSeatRepository
+                            .findByBus_BusIdAndJourneyDate(
+                                    bus.getBusId(), journeyDate);
+
+            int availableSeats =
+                    bus.getTotalSeats() - bookedSeats.size();
+
+            return new BusSearchResponse(
+                    bus.getBusId(),
+                    bus.getBusName(),
+                    bus.getSource(),
+                    bus.getDestination(),
+                    bus.getDepartureTime(),
+                    bus.getArrivalTime(),
+                    bus.getFare(),
+                    bus.getTotalSeats(),
+                    availableSeats
+            );
+
+        }).toList();
     }
 
     @GetMapping("/{busId}/booked-seats")

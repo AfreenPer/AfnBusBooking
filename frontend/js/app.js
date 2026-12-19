@@ -180,7 +180,7 @@ async function searchBuses() {
     try {
 
         const response = await fetch(
-            `/api/buses/search?source=${encodeURIComponent(source)}&destination=${encodeURIComponent(destination)}`
+            `/api/buses/search?source=${encodeURIComponent(source)}&destination=${encodeURIComponent(destination)}&journeyDate=${encodeURIComponent(date)}`
         );
 
         if (!response.ok) {
