@@ -262,14 +262,34 @@ async function searchBuses() {
 
 
 // Open seat selection
-function openSeatSelection(bus, date) {
+async function openSeatSelection(bus, date) {
 
     // Remove an existing seat window, if present
     document.querySelector(".seat-overlay")?.remove();
 
     const totalSeats = bus.totalSeats;
-    const availableSeats = bus.availableSeats;
-    const bookedCount = totalSeats - availableSeats;
+
+    // Fetch actual booked seats from the database
+    let bookedSeats;
+
+    try {
+        const response = await fetch(
+            `/api/buses/${encodeURIComponent(bus.busId)}/booked-seats?journeyDate=${encodeURIComponent(date)}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load booked seats.");
+        }
+
+        bookedSeats = new Set(
+            (await response.json()).map(Number)
+        );
+
+    } catch (error) {
+        console.error("Seat availability error:", error);
+        alert("Unable to load seat availability. Please try again.");
+        return;
+    }
 
     const overlay = document.createElement("div");
     overlay.className = "seat-overlay";
@@ -324,17 +344,6 @@ function openSeatSelection(bus, date) {
     grid.className = "seat-grid";
 
     const selectedSeats = new Set();
-
-    // Generate a consistent sample set of booked seats for each bus
-    let seed = [...bus.busId].reduce((sum, char) => sum + char.charCodeAt(0), 0);
-
-    const bookedSeats = new Set();
-
-    for (let i = 0; i < totalSeats; i++) {
-        if (((i * 7 + seed) % totalSeats) < bookedCount) {
-            bookedSeats.add(i + 1);
-        }
-    }
 
     const summary = document.createElement("div");
     summary.className = "seat-summary";

@@ -1,9 +1,14 @@
-// Bus model for AfnBusBooking application
 package com.afn.busbooking.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "buses")
 public class Bus {
 
+    @Id
     private String busId;
+
     private String busName;
     private String source;
     private String destination;
@@ -13,11 +18,12 @@ public class Bus {
     private int totalSeats;
     private int availableSeats;
 
+    public Bus() {}
+
     public Bus(String busId, String busName, String source,
                String destination, String departureTime,
                String arrivalTime, double fare,
                int totalSeats, int availableSeats) {
-
         this.busId = busId;
         this.busName = busName;
         this.source = source;
@@ -29,39 +35,13 @@ public class Bus {
         this.availableSeats = availableSeats;
     }
 
-    public String getBusId() {
-        return busId;
-    }
-
-    public String getBusName() {
-        return busName;
-    }
-
-    public String getSource() {
-        return source;
-    }
-
-    public String getDestination() {
-        return destination;
-    }
-
-    public String getDepartureTime() {
-        return departureTime;
-    }
-
-    public String getArrivalTime() {
-        return arrivalTime;
-    }
-
-    public double getFare() {
-        return fare;
-    }
-
-    public int getTotalSeats() {
-        return totalSeats;
-    }
-
-    public int getAvailableSeats() {
-        return availableSeats;
-    }
+    public String getBusId() { return busId; }
+    public String getBusName() { return busName; }
+    public String getSource() { return source; }
+    public String getDestination() { return destination; }
+    public String getDepartureTime() { return departureTime; }
+    public String getArrivalTime() { return arrivalTime; }
+    public double getFare() { return fare; }
+    public int getTotalSeats() { return totalSeats; }
+    public int getAvailableSeats() { return availableSeats; }
 }
